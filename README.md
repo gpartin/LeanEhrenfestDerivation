@@ -21,3 +21,7 @@ python -X utf8 c19.py verify LeanEhrenfestDerivation
 ```
 
 `Audit.lean` lists the main kernel checks. [Derivation stages and prior work](DERIVATION.md).
+
+## Research preprint
+
+[Free-Packet Ehrenfest Dynamics from a Two-Field C19 Lattice Action: Exact Centroid Motion and Quantitative Long-Wave Bounds](https://doi.org/10.5281/zenodo.25671202) (version 1.0, December 26, 2026). [Archived manuscript and source](paper/README.md) · [Concept DOI](https://doi.org/10.5281/zenodo.25671201) · [Accepted LeanPool proof #1583](https://github.com/LeanPool/lean-pool/pull/1583).

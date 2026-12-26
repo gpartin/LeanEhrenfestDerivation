@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Free-Packet Ehrenfest Dynamics from a Two-Field C19 Lattice Action: Exact Centroid Motion and Quantitative Long-Wave Bounds}
+\author{Greg Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 26, 2026 \quad Version 1.0}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+A normalizable positive-frequency transverse packet is derived from the linearization of the reciprocal two-field C19 centered update on the infinite cubic lattice. Its actual normalized site-intensity centroid is affine in native time and its normalized calibrated bond-current momentum is exactly conserved. The momentum observable is derived from the geometry and phase current rather than assigned as a continuum operator. A band-and-step estimate bounds the difference between the native displacement and the free Schrödinger momentum-displacement relation for a continuously axis-differentiable spectrum. An exact spatially uniform rotating regulator background also admits the tangent packet with a derived effective time step. The proof distinguishes finite-spacing dynamics, controlled long-wave comparison, and open questions of interacting forces and operational calibration. The Lean formalization was accepted into LeanPool on December 26, 2026.
+\end{abstract}
+
+\section{Model and question}
+Ehrenfest's relation connects changes in quantum expectation values with momentum and force \cite{ehrenfest}. Here the mathematical question is narrower: does the native centered evolution of the prescribed C19 model imply exact constant-speed motion of the center of a free wave packet, and how close is its speed to the long-wave Schr\"odinger readout? The same packet must define the position and momentum observables. Neither the continuum law nor a continuum position operator is used to define the native motion.
+
+Let $\Psi_x,\chi_x\in\C^3$ at sites $x\in\Z^3$. Write $\rho_\Psi=\norm{\Psi_x}^2$, $\rho_\chi=\norm{\chi_x}^2$ and $W_x=\chi_x\times\Psi_x$. The C19 neighborhood has six axis offsets with weight 2 and twelve edge offsets (two nonzero coordinates, each $\pm1$) with weight 1; the center is not a bond. The V3.7 action in the pinned C19Core uses $\chi_0=19$, $\kappa=19$ and equal kinetic weights. On a finite periodic lattice the kinetic term is $\tfrac12\sum_x(\norm{\dot\Psi_x}^2+\norm{\dot\chi_x}^2)$, and the potential is
+\begin{align}
+U={}&\sum_x\left[\frac{(\rho_\chi-361)^6}{4\,19^8}+\frac{\rho_\Psi\rho_\chi}{2}+\frac{\rho_\Psi^2}{4}\right]\\
+&+\sum_{x,d}w_d\left[\frac{\norm{W_x-W_{x+d}}^2}{2\cdot361}+\frac{\norm{\chi_x-\chi_{x+d}}^2}{2}\right].\nonumber
+\end{align}
+Both oriented bond directions are included. In the infinite setting the force is the incident local variation, so no convergence of the total background energy is assumed. Put $G_x=\sum_d w_d(W_x-W_{x+d})$ and $H_x=\sum_d w_d(\chi_x-\chi_{x+d})$. The declared force equations are
+\begin{align}
+\ddot\Psi_x &= -(\rho_\Psi+\rho_\chi)\Psi_x-\frac{2}{361}G_x\times\overline{\chi_x},\\
+\ddot\chi_x &= -\left(\rho_\Psi+\frac{3(\rho_\chi-361)^5}{19^8}\right)\chi_x-\frac{2}{361}\overline{\Psi_x}\times G_x-2H_x.
+\end{align}
+The native synchronous step replaces each acceleration by the centered difference at the current layer: $q_{n+1}=2q_n-q_{n-1}+\tau^2\ddot q_n$ for $\tau>0$. These action and update definitions are fixed mathematical inputs, not empirically established laws \cite{core}.
+
+\section{Free transverse tangent and spectral branch}
+Take the homogeneous reference $\Psi=0$, $\chi=(0,0,19)$ and perturb both adjacent matter layers transversely by $\epsilon(u_1,u_2,0)$. Let $Lf(x)=\sum_d w_d[f(x)-f(x+d)]$. The matter gradient has the exact expansion
+\[
+\nabla_{\Psi_a} U=\epsilon(361u_a+2Lu_a)+\epsilon^3(|u_1|^2+|u_2|^2)u_a,
+\qquad a=1,2.
+\]
+The regulator gradient along this perturbation is quadratic in $\epsilon$. Consequently the derivative of the full step at zero has vanishing regulator component and each transverse matter amplitude obeys
+\begin{equation}
+f_{n+2}=2f_{n+1}-f_n-\tau^2(361+2L)f_{n+1}.
+\label{rec}
+\end{equation}
+This is a derivative of the native update on the same two-layer preparation, not an exact finite-amplitude frozen-regulator approximation.
+
+Use the Brillouin torus $\mathbb T^3=(\R/\Z)^3$ with normalized Haar measure and Fourier convention $e^{2\pi i x\cdot\theta}$ for sites $x$. A lift $k=2\pi\theta$ is in radians. Define
+\begin{align}
+K(k)&=361+\sum_d 2w_d(1-\cos(k\cdot d)),\\
+D_\tau(k)&=\sqrt{K(k)(1-\tau^2 K(k)/4)},\\
+z_\tau(k)&=1-\tau^2K(k)/2-i\tau D_\tau(k).
+\end{align}
+For the strict stability condition $\tau^2K(k)<4$ on the entire torus, $D_\tau>0$, $|z_\tau|=1$, and $z_\tau^2=(2-\tau^2K)z_\tau-1$. Indeed $\sum_d w_d=24$ gives $361\le K\le457$; $0<\tau\le1/25$ suffices globally. A continuous spectrum $F$ defines
+\begin{equation}
+f_n(x)=\int_{\mathbb T^3} e^{2\pi i x\cdot\theta}z_\tau(2\pi\theta)^n F(\theta)\,\dd\theta.
+\end{equation}
+The synthesis intertwines $361+2L$ with multiplication by $K$; the characteristic identity proves (\ref{rec}) for this packet. The positive-frequency branch is a chosen preparation. The two transverse components may have independent spectra. Parseval implies $M_n=\sum_x|f_n(x)|^2=\int |F|^2=M$; below we use $M>0$ for genuine normalized readouts.
+
+\section{Position and momentum of the same packet}
+The measured lattice quantities are the literal coordinate-weighted intensity and oriented phase current:
+\begin{align}
+X_a(n)&=\frac{1}{M}\sum_{x\in\Z^3}x_a|f_n(x)|^2,\\
+P_a(n)&=\frac{1}{12M}\sum_{x,d}w_d d_a\operatorname{Im}(\overline{f_n(x)}\,f_n(x+d)).
+\end{align}
+The coordinate $a$ is selected. For the position identity, assume that the directional derivative of $F$ along the torus circle $a$ exists and is a continuous function $F'_a$. No finite periodic wraparound or assigned trajectory is used. Translating the spectral integrand and differentiating the Haar identity gives the coefficient relation
+\[
+\mathcal S(F'_a)(x)=-2\pi i x_a\mathcal S(F)(x).
+\]
+Thus the synthesis of $iF'_a/(2\pi)$ is $x_a f_0(x)$. Parseval for the pair of continuous spectra proves summability of the site-weighted first moment and its spectral representation. It applies equally to the propagated spectrum, whose continuous axis derivative is obtained by the product rule. This is the step that connects a differentiable Fourier packet to an actual unbounded position readout.
+
+The bond reversal $d\mapsto-d$ and the weighted second moment $\sum_d w_dd_ad_b=12\delta_{ab}$ give the normalized symbol
+\[
+p_a(k)=\frac1{12}\sum_d w_dd_a\sin(k\cdot d).
+\]
+Equivalently the spatial position-stencil commutator is $[X_a,L]f(x)=\sum_d w_dd_af(x+d)$, so the local current is $\operatorname{Re}(\overline f[-i[X_a,L]f/12])$. This is consistent with the calibrated snapshot momentum of the C19 uncertainty proof \cite{uncertainty}, but here the normalizable packet is evolved by the actual tangent recurrence. Using Parseval for each shifted pair,
+\begin{equation}
+P_a(n)=\frac{\int |F|^2 p_a\,\dd\theta}{\int |F|^2\,\dd\theta}=P_a(0).
+\label{mom}
+\end{equation}
+The equality is exact; it does not require the long-wave approximation or the directional differentiability needed for position.
+
+\section{Exact center motion from the native phase}
+Differentiating $K$ yields $\partial_{k_a}K=24p_a(k)$. Differentiating the stable characteristic root along the selected torus coordinate yields
+\[
+\partial_{\theta_a} z_\tau=-2\pi i\tau\,v_a z_\tau,
+\qquad v_a(k)=\frac{12p_a(k)}{D_\tau(k)}.
+\]
+This is derived from the centered root rather than introduced as a target velocity. For the propagated spectrum $F_n=z_\tau^nF$, the product rule gives
+\[
+(F_n)'_a=z_\tau^n(F'_a-2\pi i\,n\tau v_a F).
+\]
+Insert this into the position identity of the previous section. The unit modulus cancels the common phase, leaving the original moment plus $n\tau\int |F|^2 v_a$. Dividing by the conserved positive weight gives the exact law
+\begin{equation}
+\boxed{X_a(n)=X_a(0)+n\tau\frac{\int |F|^2v_a\,\dd\theta}{M},\quad P_a(n)=P_a(0).}
+\label{exact}
+\end{equation}
+It also implies $X_a(n+2)-2X_a(n+1)+X_a(n)=0$ for each integer $n\ge0$. The packet may spread even though its center is affine. If all three axis derivatives are continuous, the coordinate conclusions combine into a vector centroid statement. The moments are intensity moments, not the adjacent-layer charge center of the separate Newtonian derivation; a general identification with interacting Dirac density is not proved.
+
+\section{Quantitative long-wave relation}
+At finite spacing the denominator $D_\tau$ depends on the mode and step; it is not generally 19. If every nonzero spectral value admits a lift with $|k_b|\le r$ for every coordinate $b$, where $r\ge0$, the source proves the pointwise estimates
+\[
+|p_a(k)-k_a|\le3r^3,\qquad
+|D_\tau(k)^{-1}-19^{-1}|\le r^2+15\tau^2
+\]
+for $0<\tau\le1/25$. The first uses the sine cubic remainder and the C19 second moment; the second separates the spatial defect in $K$ and the temporal radicand defect. Thus
+\[
+|v_a(k)-(12/19)p_a(k)|\le12(r+3r^3)(r^2+15\tau^2).
+\]
+The spectral weight is nonnegative and its integral is $M>0$. Integrating this inequality and using (\ref{mom}) and (\ref{exact}) gives the principal displacement estimate
+\begin{equation}
+\boxed{\begin{aligned}
+&|X_a(n)-X_a(0)-n\tau(12/19)P_a(n)|\\
+&\qquad\le n\tau\,12(r+3r^3)(r^2+15\tau^2).
+\end{aligned}}
+\label{bound}
+\end{equation}
+The coefficient $12/19$ is twice the free-envelope coefficient $6/19$ from the Klein--Gordon/Schr\"odinger program \cite{kg}. As an illustration of (\ref{bound}), $r=0.02$ and $\tau=0.01$ give the error coefficient $0.0004565472$ per unit native time. This is a conservative upper bound, not sampled error, experimental data, or an SI length.
+
+For the Schr\"odinger scaling $r=hR$, $h>0$, $R\ge0$, $n>0$, compare $[h(X_a(n)-X_a(0))]/[h^2n\tau]$ with $(12/19)P_a(n)/h$. The proved scaled-rate error is bounded by $12(R+3h^2R^3)(h^2R^2+15\tau^2)$. It vanishes when $h$ and $\tau$ tend to zero with $R$ fixed. This is an explicit native-unit drift comparison, not convergence of the full nonlinear fields or a measured observer calibration.
+
+\section{Live rotating homogeneous regulator}
+The zero-ambient-matter preparation does not require all interesting references to be at the minimum of the well. For a spatially uniform regulator $\chi=(0,0,z)$, the native bond terms vanish. Its actual step reduces to
+\[
+z_{n+2}=2z_{n+1}-z_n-\tau^2\frac{3(|z_{n+1}|^2-361)^5}{19^8}z_{n+1}.
+\]
+The proof constructs a constant-radius rotating solution with radius $b$, using the centered characteristic root for the rate $J(b)=3(b^2-361)^5/19^8$ and the condition $J(b)(1-\tau^2J(b)/4)\ge0$. For $b>19$ the well energy is positive. This is an exact prepared solution of the original native update, not an externally frozen field. An initially resting homogeneous below-vacuum dent with $0<b<19$ instead rises on the next step; the constant-radius comparison must not be substituted for that case.
+
+The matter gradient derivative on the rotating background is $(b^2/361)(361+2L)u_a$. The reciprocal regulator derivative with respect to this transverse matter perturbation still vanishes at zero, while the background itself keeps rotating. Hence the packet recurrence has the derived effective step $\tau_{\rm eff}=\tau b/19$. The same centroid and momentum results apply when this step satisfies stability and regularity assumptions. If $b>0$, $\tau>0$, $\tau_{\rm eff}\le1/25$, band radius $r\ge0$ and positive spectral weight, the formal displacement estimate is
+\begin{align*}
+&|X_a(n)-X_a(0)-n\tau(12/19)(b/19)P_a(n)|\\
+&\qquad\le n\tau(b/19)\,12(r+3r^3)(r^2+15\tau_{\rm eff}^2).
+\end{align*}
+The exact rotating-background interpretation additionally requires the nonnegative regulator phase-rate radicand; the positive-well claim uses $b>19$. It does not establish finite-amplitude energy exchange, interacting acceleration, or propagation in a varying background.
+
+\section{Formal verification and scope}
+The accepted LeanPool PR \href{https://github.com/LeanPool/lean-pool/pull/1583}{\#1583} merged at \href{https://github.com/LeanPool/lean-pool/tree/edea92f94676d9f29ae1a4cfcd51921789bd1491}{edea92f94676...}. Its \href{https://github.com/LeanPool/lean-pool/blob/edea92f94676d9f29ae1a4cfcd51921789bd1491/LeanPool/projects/c19-ehrenfest.yaml}{verified project card} records three exported declarations in \texttt{EhrenfestChallenge}: \texttt{lattice\_motion}, \texttt{lattice\_momentum\_conserved}, and \texttt{continuum\_displacement\_bound}. The source implementation contains the following proof chain:
+\begin{itemize}
+\item \texttt{Native.action\_transverse\_step} and regulator derivative: actual local action tangent.
+\item \texttt{Spectral.packet\_recurrence}: infinite Fourier synthesis and exact centered branch.
+\item \texttt{Readouts.synthesis\_firstMoment\_sum} and \texttt{synthesis\_momentum\_sum}: actual site and bond observables.
+\item \texttt{Motion.lattice\_motion}, \texttt{lattice\_momentum\_conserved}, and \texttt{free\_second\_difference}: exact integer-layer drift and conservation.
+\item \texttt{Continuum.continuum\_displacement\_bound}, \texttt{scaled\_drift\_bound}, and \texttt{OccupiedMotion.occupied\_continuum\_displacement}: quantitative bounds.
+\end{itemize}
+The module names above identify source files; the owner theorem namespace is \texttt{Ehrenfest}. Reproduce from \href{https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b}{the submission's exact owner source pin 8b64ef6d1ae7...}, Lean 4.36.0 and the pinned C19Core/Mathlib dependencies. The repo's \texttt{verify.py} and \texttt{Audit.lean} check the implementation and its main declarations. The accepted LeanPool port passed its build, challenge comparison and project-card declaration checks. An owner follow-up at \href{https://github.com/gpartin/LeanEhrenfestDerivation/tree/8445176d4218d2212964e44f7324bbfc7f1dc6f5}{8445176d4218...} reuses the shared axis-moment identity via C19Core instead of duplicating it. The immutable accepted source reference remains the original pin; the mathematical claims are those of the accepted proof.
+
+The result does not derive the interacting Ehrenfest force equation, Newtonian acceleration, finite-amplitude localized particle motion, or the Born rule. It does not show that an internal observer measures the native lattice coordinates, establish experimental validity, or prove the physical universe is discrete. The contribution is a checked connection from this declared two-field action to actual free tangent packet moments and a finite-spacing/time-step correction. Standard Ehrenfest and Fourier analysis are antecedents, not novel discoveries of this paper.
+
+\section*{Data availability, verification and disclosure}
+The public Lean source, immutable pins and accepted project artifact form the machine-checkable record; no empirical dataset is used. The paper was prepared with AI assistance from the public proofs and documentation. G. D. Partin directed the research; the verified statements and their hypotheses define the demonstrated results. Manuscript: CC BY-NC-ND 4.0 (\href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{license}); the owner Lean code retains its MIT license, separate from this manuscript. Research preprint, not a claim of journal peer review.
+\begin{thebibliography}{9}
+\bibitem{ehrenfest} P. Ehrenfest, Bemerkung \"uber die angen\"aherte G\"ultigkeit der klassischen Mechanik innerhalb der Quantenmechanik, \emph{Zeitschrift f\"ur Physik} 45, 455--457 (1927), \href{https://doi.org/10.1007/BF01329203}{historical reference}.
+\bibitem{core} G. D. Partin, C19Core, pinned \href{https://github.com/gpartin/C19Core/tree/57b1b5123c87c1682579c48e507bd1827476f6d5}{57b1b5123c87...} (2026); \href{https://doi.org/10.5281/zenodo.25642150}{related preprint}.
+\bibitem{kg} G. D. Partin, Lean Klein--Gordon and Schr\"odinger derivations, version 2 (2026), \href{https://doi.org/10.5281/zenodo.25644362}{Zenodo DOI}.
+\bibitem{uncertainty} G. D. Partin, Sharp Long-Wavelength Uncertainty for C19 Lattice Spinors (2026), \href{https://doi.org/10.5281/zenodo.25642133}{Zenodo DOI}; LeanPool \href{https://github.com/LeanPool/lean-pool/pull/1485}{\#1485}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE 28, 625--635 (2021), \href{https://doi.org/10.1007/978-3-030-79876-5_37}{DOI}.
+\end{thebibliography}
+\end{document}
