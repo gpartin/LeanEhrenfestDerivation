@@ -1,6 +1,6 @@
 # Free-packet Ehrenfest derivation
 
-The native starting point is the exact V3.7 incident action and synchronous step in C19Core, pinned at `57b1b5123c87c1682579c48e507bd1827476f6d5`. The two complex vector fields, flat sixth-power density well, directed area bonds, direct χ spring, and canonical normalization stay in the imported model. The framework description and lock used for this project have SHA-256 hashes `57b5efb0c7a2121d3c7c0f8bdf1db5f8d5d82b0e47b166c90dded42c4a61cb33` and `aa0c54a4adb7a4cc34732a7f4ed6f0c84dc24c1792cdfc629b66cb1da963bc76`.
+The native starting point is the exact V3.7 incident action and synchronous step in C19Core, pinned at `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`. The two complex vector fields, flat sixth-power density well, directed area bonds, direct χ spring, and canonical normalization stay in the imported model. The framework description and lock used for this project have SHA-256 hashes `57b5efb0c7a2121d3c7c0f8bdf1db5f8d5d82b0e47b166c90dded42c4a61cb33` and `aa0c54a4adb7a4cc34732a7f4ed6f0c84dc24c1792cdfc629b66cb1da963bc76`.
 
 ## Stages and acceptance gates
 
@@ -15,6 +15,7 @@ The native starting point is the exact V3.7 incident action and synchronous step
 ## Proof discovery and reuse
 
 - `LeanEinstein.Stage1.InfiniteDynamics.next_step`, `gradient`, and `unique_step` in the pinned C19Core identify the actual action and simultaneous update. `LeanDirac.c19_second_moment_isotropic`, `c19_transport_symbol_nonnegative`, and `c19_spatial_remainder_bound` in the same pin supply the exact weighted geometry and dispersion remainder. The vacuum tangent must still be connected to the packet recurrence.
+- `C19Core.Stencil.linear_axis_moment` supplies the linear term in the momentum calibration. It is the shared C19Core form of the identity previously formalized in LeanDiracDerivation and reused in the LeanPool port. [Dirac source](https://github.com/gpartin/LeanDiracDerivation/blob/8d61fbce75318b8757d770d677c6dc36d32dc7e3/LeanDirac/PositiveFrequencyCurrentBridge.lean#L635)
 - `LeanLorentz.native_packet_history_step` at public `6c175dafcedbaa08ef65dc3f644a30d117abd60a` evolves a finite superposition of plane modes. The phase relation is supplied and the modes need not be square summable in space. Reuse the approach while obtaining actual normalizable lattice data and an absolute centroid on the infinite domain.
 - `KleinGordonFormal.finite_schrodinger_waves_solve_native_equation` at public `b03e6290924fca37420e223d4c5e545bdf0be03c` supplies the comparison coefficient `6/19`. The Schrödinger packet companion at `27c3d0b032cb0b7c6a372ef8279217545df042cf` controls pointwise envelopes. Neither pointwise estimate controls an unbounded position moment by itself.
 - The accepted C19Heisenberg project from LeanPool PR #1485 supplies the bond phase-current interpretation and calibration. Its compactly supported snapshot construction does not establish invariance of that packet class under the projected positive-frequency update. Compare the operator formulas before importing or identifying a readout.
