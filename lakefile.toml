@@ -1,0 +1,10 @@
+name = "LeanEhrenfestDerivation"
+defaultTargets = ["LeanEhrenfestDerivation"]
+
+[[lean_lib]]
+name = "LeanEhrenfestDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "57b1b5123c87c1682579c48e507bd1827476f6d5"
