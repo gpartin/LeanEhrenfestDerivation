@@ -3,6 +3,7 @@ defaultTargets = ["LeanEhrenfestDerivation"]
 
 [[lean_lib]]
 name = "LeanEhrenfestDerivation"
+allowNonModules = true
 
 [[require]]
 name = "C19Core"
