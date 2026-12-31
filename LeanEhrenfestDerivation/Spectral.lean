@@ -49,14 +49,14 @@ theorem monomial_on_lift (s : CubicSite) (u : Fin 3 → ℝ) :
     mFourier s (toTorus u) =
       Complex.exp (Complex.I * (LeanDirac.latticePhase (radians u) s : ℂ)) := by
   unfold mFourier toTorus LeanDirac.latticePhase radians
-  change (∏ a : Fin 3, fourier (s a) (u a : UnitAddCircle)) = _
-  simp only [fourier_coe_apply]
+  change (∏ a : Fin 3, AddCircle.fourier (s a) (u a : UnitAddCircle)) = _
   push_cast
   rw [Finset.mul_sum, Complex.exp_sum]
   apply Finset.prod_congr rfl
   intro a _
+  rw [AddCircle.fourier_coe_apply]
   congr 1
-  ring
+  norm_num <;> ring
 
 theorem bond_on_lift (d : C19Neighbor) (u : Fin 3 → ℝ) :
     bond d (toTorus u) = LeanDirac.c19Character (radians u) d :=
